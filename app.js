@@ -1,4 +1,4 @@
-/* ytmock — YouTube appearance simulator */
+/* YTMock — YouTube appearance simulator */
 "use strict";
 
 const $ = (s) => document.querySelector(s);
@@ -543,7 +543,7 @@ async function screenshot() {
   const ts = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   const name =
-    "ytmock_" + ts.getFullYear() + pad(ts.getMonth() + 1) + pad(ts.getDate()) +
+    "YTMock_" + ts.getFullYear() + pad(ts.getMonth() + 1) + pad(ts.getDate()) +
     "_" + pad(ts.getHours()) + pad(ts.getMinutes()) + pad(ts.getSeconds()) + (png ? ".png" : ".jpg");
 
   const a = document.createElement("a");
