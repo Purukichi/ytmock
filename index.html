@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ja" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,91 +9,7 @@
 </head>
 <body>
 
-<!-- ======================= CONTROL BAR ======================= -->
-<header class="bar" id="bar">
-  <div class="brand">
-    <svg viewBox="0 0 24 24" class="brand-mark"><rect x="1" y="5" width="22" height="14" rx="4"/><path class="tri" d="M10 9l5 3-5 3z"/></svg>
-    <span class="brand-name">ytmock</span>
-  </div>
-
-  <div class="sep"></div>
-
-  <!-- image import -->
-  <button class="ibtn" id="btnImport" aria-label="Import image">
-    <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.7" cy="9.3" r="1.4"/><path d="M3.6 17.5l5.2-4.6 4 3.4 3.4-2.8 4.2 3.6"/></svg>
-  </button>
-  <input type="file" id="fileInput" accept="image/*" hidden>
-
-  <div class="sep"></div>
-
-  <!-- aspect ratio presets -->
-  <div class="group" id="presets" aria-label="Aspect ratio presets">
-    <button class="pbtn" data-ar="0.5625" aria-label="9:16"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="1.5"/></svg></button>
-    <button class="pbtn" data-ar="1" aria-label="1:1"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
-    <button class="pbtn" data-ar="1.3333" aria-label="4:3"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/></svg></button>
-    <button class="pbtn" data-ar="1.7778" aria-label="16:9"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/></svg></button>
-    <button class="pbtn" data-ar="2.35" aria-label="2.35:1"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5"/></svg></button>
-  </div>
-
-  <!-- aspect ratio fine slider -->
-  <div class="group slider-group">
-    <input type="range" id="arSlider" class="rslider" min="0" max="1000" value="0" aria-label="Aspect ratio">
-    <output class="ar-label" id="arLabel">16:9</output>
-  </div>
-
-  <div class="sep"></div>
-
-  <!-- theme -->
-  <button class="ibtn" id="btnTheme" aria-label="Light / dark">
-    <svg viewBox="0 0 24 24" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
-    <svg viewBox="0 0 24 24" class="ic-moon"><path d="M20.2 14.5A8.3 8.3 0 0 1 9.5 3.8a8.3 8.3 0 1 0 10.7 10.7z"/></svg>
-  </button>
-
-  <!-- cinema mode -->
-  <button class="ibtn toggle" id="btnCinema" aria-label="Cinema mode" aria-pressed="false">
-    <svg viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="1.5"/><path d="M6 17.5v-11M18 17.5v-11"/></svg>
-  </button>
-
-  <!-- seekbar visibility -->
-  <button class="ibtn toggle" id="btnSeek" aria-label="Seekbar on hover" aria-pressed="true">
-    <svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="14" cy="12" r="2.6" class="dot"/></svg>
-  </button>
-
-  <!-- thumbnail adjustment panel -->
-  <button class="ibtn toggle" id="btnThumbPanel" aria-label="Adjust thumbnail" aria-pressed="false">
-    <svg viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="11.5" height="9" rx="1.5"/><path d="M17 10h4.5M17 13.5h3"/></svg>
-  </button>
-
-  <!-- edit title -->
-  <button class="ibtn" id="btnEdit" aria-label="Edit title">
-    <svg viewBox="0 0 24 24"><path d="M14.6 5.6l3.8 3.8M4 20l1.2-4.4L15.9 4.9a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.4 18.8 4 20z"/></svg>
-  </button>
-
-  <div class="sep"></div>
-
-  <!-- screenshot -->
-  <button class="ibtn primary" id="btnShot" aria-label="Save screenshot (JPG 1920x1080)">
-    <svg viewBox="0 0 24 24"><path d="M8.2 6.5l1.4-2h4.8l1.4 2"/><rect x="3" y="6.5" width="18" height="13.5" rx="2.5"/><circle cx="12" cy="13" r="3.6"/></svg>
-  </button>
-</header>
-
-<!-- ======================= THUMBNAIL ADJUSTMENT PANEL ======================= -->
-<aside class="thumb-panel" id="thumbPanel" hidden>
-  <div class="tp-preview" id="tpPreview">
-    <img id="tpImg" alt="" draggable="false">
-    <div class="tp-ph">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.7" cy="9.3" r="1.4"/><path d="M3.6 17.5l5.2-4.6 4 3.4 3.4-2.8 4.2 3.6"/></svg>
-    </div>
-  </div>
-  <div class="tp-row">
-    <svg class="tp-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.2 11h5.6"/></svg>
-    <input type="range" id="zoomSlider" class="rslider" min="100" max="400" value="100" aria-label="Thumbnail zoom">
-    <svg class="tp-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.2 11h5.6M11 8.2v5.6"/></svg>
-    <button class="ibtn" id="btnThumbReset" aria-label="Reset thumbnail">
-      <svg viewBox="0 0 24 24"><path d="M4.5 5.5V10H9"/><path d="M5.3 14.8a7.3 7.3 0 1 0 .3-6.4L4.5 10"/></svg>
-    </button>
-  </div>
-</aside>
+<div class="app">
 
 <!-- ======================= STAGE (1920x1080 virtual screen) ======================= -->
 <main class="stage-outer" id="stageOuter">
@@ -260,6 +176,120 @@
     </div>
   </div>
 </main>
+
+<!-- ======================= INSPECTOR ======================= -->
+<aside class="insp" id="insp" aria-label="設定">
+  <div class="insp-head">
+    <svg viewBox="0 0 24 24" class="brand-mark"><rect x="1" y="5" width="22" height="14" rx="4"/><path class="tri" d="M10 9l5 3-5 3z"/></svg>
+    <span class="brand-name">ytmock</span>
+    <button class="seg-theme" id="btnTheme" type="button" aria-label="ライト / ダーク切り替え">
+      <svg viewBox="0 0 24 24" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+      <svg viewBox="0 0 24 24" class="ic-moon"><path d="M20.2 14.5A8.3 8.3 0 0 1 9.5 3.8a8.3 8.3 0 1 0 10.7 10.7z"/></svg>
+      <span id="themeLabel">ダーク</span>
+    </button>
+  </div>
+
+  <div class="insp-body">
+    <!-- image -->
+    <section class="sec">
+      <h2>画像</h2>
+      <button class="drop" id="btnImport" type="button">
+        <span class="drop-thumb"><img id="dropImg" alt=""></span>
+        <span class="drop-text">
+          <strong id="dropTitle">画像を選ぶ</strong>
+          <small id="dropSub">ドロップ・Ctrl+V でも読み込めます</small>
+        </span>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </section>
+
+    <!-- aspect ratio -->
+    <section class="sec">
+      <h2>動画の比率</h2>
+      <div class="chips" id="presets">
+        <button type="button" class="chip" data-w="9" data-h="16"><i style="--r:.5625"></i>9:16</button>
+        <button type="button" class="chip" data-w="4" data-h="5"><i style="--r:.8"></i>4:5</button>
+        <button type="button" class="chip" data-w="1" data-h="1"><i style="--r:1"></i>1:1</button>
+        <button type="button" class="chip" data-w="4" data-h="3"><i style="--r:1.333"></i>4:3</button>
+        <button type="button" class="chip" data-w="16" data-h="9"><i style="--r:1.778"></i>16:9</button>
+        <button type="button" class="chip" data-w="21" data-h="9"><i style="--r:2.333"></i>21:9</button>
+        <button type="button" class="chip" data-w="2.39" data-h="1"><i style="--r:2.39"></i>2.39:1</button>
+      </div>
+      <div class="ratio-row">
+        <label class="num"><span>幅</span><input type="number" id="arW" min="0.01" step="any" value="16" inputmode="decimal"></label>
+        <span class="colon">:</span>
+        <label class="num"><span>高さ</span><input type="number" id="arH" min="0.01" step="any" value="9" inputmode="decimal"></label>
+        <span class="ratio-val" id="arVal">1.78</span>
+      </div>
+      <input type="range" id="arSlider" class="rslider" min="0" max="1000" value="0" aria-label="比率スライダー">
+    </section>
+
+    <!-- video framing -->
+    <section class="sec needs-img">
+      <h2>動画の表示範囲</h2>
+      <div class="zoom-row">
+        <span class="zl">拡大</span>
+        <input type="range" id="vZoom" class="rslider" min="100" max="800" value="100" aria-label="動画の拡大率">
+        <label class="pct"><input type="number" id="vZoomNum" min="100" max="800" step="5" value="100"><span>%</span></label>
+        <button type="button" class="tbtn" id="vReset">リセット</button>
+      </div>
+      <p class="hint">プレーヤー上をドラッグで移動、ホイールで拡大、ダブルクリックでリセット</p>
+    </section>
+
+    <!-- thumbnail -->
+    <section class="sec needs-img">
+      <h2>サムネイル <span class="sub">16:9</span></h2>
+      <div class="tp-preview" id="tpPreview">
+        <img id="tpImg" alt="" draggable="false">
+        <div class="tp-ph">画像を読み込むと表示されます</div>
+      </div>
+      <div class="zoom-row">
+        <span class="zl">拡大</span>
+        <input type="range" id="tZoom" class="rslider" min="100" max="800" value="100" aria-label="サムネイルの拡大率">
+        <label class="pct"><input type="number" id="tZoomNum" min="100" max="800" step="5" value="100"><span>%</span></label>
+        <button type="button" class="tbtn" id="tReset">リセット</button>
+      </div>
+      <button type="button" class="tbtn wide" id="tFromVideo">動画と同じ表示範囲にする</button>
+    </section>
+
+    <!-- display -->
+    <section class="sec">
+      <h2>表示</h2>
+      <label class="sw"><span>シネマモード</span><input type="checkbox" id="optCinema"><i></i></label>
+      <label class="sw"><span>シークバーを表示</span><input type="checkbox" id="optSeek" checked><i></i></label>
+    </section>
+
+    <!-- text -->
+    <section class="sec">
+      <h2>テキスト</h2>
+      <label class="field"><span>タイトル</span><input type="text" id="inTitle" value="Sample Title"></label>
+      <div class="field-2">
+        <label class="field"><span>再生回数</span><input type="text" id="inViews" value="123,456"></label>
+        <label class="field"><span>高評価</span><input type="text" id="inLikes" value="8.4K"></label>
+      </div>
+    </section>
+  </div>
+
+  <!-- save -->
+  <div class="insp-foot">
+    <div class="save-opts">
+      <select id="outFormat" aria-label="形式">
+        <option value="jpg">JPG 高画質</option>
+        <option value="png">PNG 劣化なし</option>
+      </select>
+      <select id="outScale" aria-label="サイズ">
+        <option value="2">4K 3840×2160</option>
+        <option value="1">FHD 1920×1080</option>
+      </select>
+    </div>
+    <button type="button" class="save" id="btnShot">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>
+      <span id="shotLabel">画像を保存</span>
+    </button>
+  </div>
+</aside>
+</div>
+
 
 <script src="app.js"></script>
 </body>
