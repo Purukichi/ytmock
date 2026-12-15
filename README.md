@@ -1,4 +1,4 @@
-# ytmock
+# YTMock
 
 イラスト・デザイン制作の途中段階で「YouTube に上げたらどう見えるか」を確認するためのシミュレーターです。
 A YouTube appearance simulator for checking how your illustration / design looks on the watch page.
